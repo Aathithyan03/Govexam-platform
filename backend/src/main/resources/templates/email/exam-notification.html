@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8">
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:0}
+  .container{max-width:600px;margin:30px auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .header{background:linear-gradient(135deg,#0f2044,#1e4d8c);padding:32px;text-align:center;color:#fff}
+  .header h1{margin:0;font-size:22px}.header p{color:rgba(255,255,255,.7);margin:6px 0 0;font-size:14px}
+  .body{padding:32px}.body p{color:#444;line-height:1.7;font-size:14px}
+  .exam-card{border:2px solid #dbeafe;border-radius:8px;padding:18px;margin:16px 0;background:#eff6ff}
+  .exam-title{font-size:17px;font-weight:700;color:#1e3a8a;margin-bottom:6px}
+  .deadline{background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:6px;font-weight:600;font-size:14px;margin:12px 0}
+  .btn{display:inline-block;background:#2563eb;color:#fff;padding:13px 28px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:14px;margin-top:8px}
+  .footer{background:#f8f9fa;padding:16px;text-align:center;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🏛️ GovExam Platform</h1>
+    <p>New Exam Notification</p>
+  </div>
+  <div class="body">
+    <p>Dear <strong th:text="${name}">Candidate</strong>,</p>
+    <p>A new government exam notification has been posted that may interest you:</p>
+    <div class="exam-card">
+      <div class="exam-title" th:text="${examTitle}">Exam Title</div>
+      <div class="deadline">⏰ Application Deadline: <span th:text="${deadline}">Date</span></div>
+    </div>
+    <p>Don't miss this opportunity! Log in to GovExam Platform to view full details and apply online.</p>
+    <p style="text-align:center;margin-top:24px;">
+      <a th:href="${examsUrl}" class="btn">View & Apply Now →</a>
+    </p>
+    <p style="font-size:12px;color:#888;margin-top:24px;">
+      You're receiving this because you're registered on GovExam Platform. 
+      To manage notifications, update your profile settings.
+    </p>
+  </div>
+  <div class="footer"><p>© 2024 GovExam Platform. All rights reserved.</p></div>
+</div>
+</body>
+</html>

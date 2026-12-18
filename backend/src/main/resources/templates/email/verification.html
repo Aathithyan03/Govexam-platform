@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .header { background: linear-gradient(135deg, #1a3c6e, #2563eb); padding: 32px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .body { padding: 32px; }
+    .body p { color: #444; line-height: 1.6; }
+    .btn { display: inline-block; background: #2563eb; color: #fff; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: bold; margin: 16px 0; }
+    .footer { background: #f8f9fa; padding: 16px; text-align: center; color: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🏛️ GovExam Platform</h1>
+    </div>
+    <div class="body">
+      <h2>Verify Your Email Address</h2>
+      <p>Dear <strong th:text="${name}">Candidate</strong>,</p>
+      <p>Thank you for registering with <strong>GovExam Platform</strong>. Please verify your email address to activate your account.</p>
+      <p style="text-align:center;">
+        <a th:href="${verificationUrl}" class="btn">Verify Email Address</a>
+      </p>
+      <p>This link will expire in <strong>24 hours</strong>.</p>
+      <p>If you did not create an account, please ignore this email.</p>
+      <p>Best regards,<br>The GovExam Team</p>
+    </div>
+    <div class="footer">
+      <p>© 2024 GovExam Platform. All rights reserved.</p>
+      <p>Centralised Government Exam Notification Portal</p>
+    </div>
+  </div>
+</body>
+</html>

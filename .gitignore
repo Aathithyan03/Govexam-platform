@@ -1,0 +1,25 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+application.properties
+
+# Dependencies and build output
+node_modules/
+target/
+build/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Backend logs
+backend/logs/
+*.gz
+
+# Backend logs
+backend/logs/
+*.gz

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8">
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:0}
+  .container{max-width:600px;margin:30px auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .header{background:linear-gradient(135deg,#1a3c6e,#2563eb);padding:32px;text-align:center;color:#fff}
+  .body{padding:32px}.body p{color:#444;line-height:1.6}
+  .status-card{border:2px solid #2563eb;border-radius:8px;padding:16px;margin:16px 0;text-align:center}
+  .status-badge{display:inline-block;padding:8px 24px;border-radius:20px;font-weight:bold;font-size:16px}
+  .APPROVED{background:#d1fae5;color:#065f46}
+  .REJECTED{background:#fee2e2;color:#991b1b}
+  .SUBMITTED{background:#dbeafe;color:#1e40af}
+  .UNDER_REVIEW{background:#fef3c7;color:#92400e}
+  .btn{display:inline-block;background:#2563eb;color:#fff;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:bold}
+  .footer{background:#f8f9fa;padding:16px;text-align:center;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>🏛️ GovExam Platform</h1><p>Application Status Update</p></div>
+  <div class="body">
+    <p>Dear <strong th:text="${name}">Candidate</strong>,</p>
+    <p>Your application status for the following exam has been updated:</p>
+    <div class="status-card">
+      <p><strong>Exam:</strong> <span th:text="${examTitle}">Exam Title</span></p>
+      <p><strong>Application No:</strong> <span th:text="${applicationNumber}">APP123</span></p>
+      <p><strong>New Status:</strong></p>
+      <span class="status-badge" th:classappend="${status}" th:text="${status}">STATUS</span>
+    </div>
+    <div th:if="${remarks != null and !#strings.isEmpty(remarks)}">
+      <p><strong>Admin Remarks:</strong></p>
+      <blockquote th:text="${remarks}" style="background:#f8f9fa;padding:12px;border-left:4px solid #2563eb;margin:8px 0;"></blockquote>
+    </div>
+    <p style="text-align:center;margin-top:24px;">
+      <a th:href="${trackingUrl}" class="btn">Track Application</a>
+    </p>
+    <p>Best regards,<br>The GovExam Team</p>
+  </div>
+  <div class="footer"><p>© 2024 GovExam Platform. All rights reserved.</p></div>
+</div>
+</body>
+</html>
